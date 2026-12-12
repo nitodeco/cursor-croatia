@@ -119,6 +119,7 @@ export async function fetchLumaEvents(period: LumaEventPeriod): Promise<LumaEven
 		const response = await fetch(requestUrl, {
 			headers: {
 				Accept: "application/json",
+				"User-Agent": "events-fetcher/1.0",
 			},
 			next: {
 				revalidate: 600,
