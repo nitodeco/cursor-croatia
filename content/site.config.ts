@@ -16,7 +16,6 @@ export const siteConfig = {
 	discordUrl: "https://discord.gg/PkgU9cBJxz",
 	defaultLocale: "en",
 	locales: ["en", "hr"],
-	footerTagline: "Made with Cursor by ambassadors worldwide",
 	description: "Cursor meetups, workshops, and hackathons across Zagreb, Split, and Croatia.",
 	ogImage: "/og.jpg",
 };
