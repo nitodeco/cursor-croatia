@@ -1,20 +1,5 @@
 export type LocaleCode = string;
 
-export interface CursorEvent {
-	id: string;
-	title: string;
-	titleLocal?: string;
-	date: string;
-	displayDate: string;
-	attendees?: number;
-	location: string;
-	lumaUrl?: string;
-	recapPath?: string;
-	thumbnail?: string;
-	status: "upcoming" | "past";
-	host?: { name: string; logo: string; url?: string };
-}
-
 export interface SocialLinks {
 	x?: string;
 	linkedin?: string;

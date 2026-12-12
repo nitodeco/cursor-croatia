@@ -1,23 +1,21 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { useNextEventCountdown, formatCountdownValue } from "@/lib/useNextEventCountdown";
+import { formatEventDate } from "@/lib/formatEventDate";
+import { useNextEventCountdown, formatCountdownValue } from "@/lib/nextEventCountdown";
 
 export const EventCountdown: React.FC = () => {
 	const { locale, t } = useI18n();
-	const { nextEvent, countdownValues } = useNextEventCountdown();
+	const { maybeNextEvent: nextEvent, maybeCountdownValues: countdownValues } = useNextEventCountdown();
 
 	if (!nextEvent || !countdownValues) {
 		return null;
 	}
 
-	const formattedEventDate = nextEvent.targetDate.toLocaleDateString(locale === "en" ? "en-US" : locale, {
-		year: "numeric",
-		month: "long",
-		day: "numeric",
-	});
+	const formattedEventDate = formatEventDate(nextEvent, locale, "long");
 
 	const countdownItems = [
 		{ value: countdownValues.days, label: t("countdown.days") },
@@ -39,13 +37,27 @@ export const EventCountdown: React.FC = () => {
 	return (
 		<div className="w-full max-w-3xl">
 			<div className="rounded-lg border border-cursor-border bg-cursor-bg p-6 shadow-2xl md:p-8">
-				<div className="text-center">
-					<p className="text-xl font-medium text-cursor-text md:text-2xl">{nextEvent.title}</p>
-					<p className="mt-2 text-sm text-cursor-text-muted">
-						{formattedEventDate}
-						<span className="mx-2 text-cursor-text-faint">&middot;</span>
-						{nextEvent.location}
-					</p>
+				<div className="flex items-center justify-center gap-3 md:gap-4">
+					{nextEvent.thumbnail ? (
+						<div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-cursor-surface md:size-14">
+							<Image
+								src={nextEvent.thumbnail}
+								alt={nextEvent.title}
+								fill
+								priority
+								sizes="56px"
+								className="object-cover"
+							/>
+						</div>
+					) : null}
+					<div className={`min-w-0 ${nextEvent.thumbnail ? "text-left" : "text-center"}`}>
+						<p className="text-xl font-medium text-cursor-text md:text-2xl">{nextEvent.title}</p>
+						<p className="mt-1 text-sm text-cursor-text-muted">
+							{formattedEventDate}
+							<span className="mx-2 text-cursor-text-faint">&middot;</span>
+							{nextEvent.location}
+						</p>
+					</div>
 				</div>
 
 				<div className="mt-6 grid grid-cols-4 gap-2 md:gap-4">

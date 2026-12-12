@@ -5,8 +5,7 @@
 		"register": "Prijavi se",
 		"pastEvents": "Prošli eventi",
 		"attendees": "{count} sudionika",
-		"hostedBy": "Organizira",
-		"viewRecap": "Pogledaj recap"
+		"hostedBy": "Organizira"
 	},
 	"countdown": {
 		"days": "Dana",

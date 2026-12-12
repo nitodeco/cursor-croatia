@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 import PhotoGallery from "@/components/PhotoGallery";
 import { RecapData } from "@/lib/types";

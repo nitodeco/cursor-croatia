@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import React, { createContext, useContext, useSyncExternalStore, ReactNode } from "react";
 import { siteConfig } from "@/content/site.config";
 import { localeBundles } from "@/content/locales";
 
@@ -24,22 +24,37 @@ interface I18nProviderProps {
 	children: ReactNode;
 }
 
-export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
-	const [locale, setLocaleState] = useState<string>(siteConfig.defaultLocale);
+const LOCALE_STORAGE_KEY = "locale";
+const LOCALE_CHANGE_EVENT = "locale-change";
 
-	useEffect(() => {
-		const savedLocale = localStorage.getItem("locale");
-		if (savedLocale && siteConfig.locales.includes(savedLocale)) {
-			setLocaleState(savedLocale);
-		}
-	}, []);
+function subscribeToStoredLocale(onStoreChange: () => void) {
+	window.addEventListener("storage", onStoreChange);
+	window.addEventListener(LOCALE_CHANGE_EVENT, onStoreChange);
+
+	return () => {
+		window.removeEventListener("storage", onStoreChange);
+		window.removeEventListener(LOCALE_CHANGE_EVENT, onStoreChange);
+	};
+}
+
+function getStoredLocale() {
+	const maybeSavedLocale = localStorage.getItem(LOCALE_STORAGE_KEY);
+
+	return maybeSavedLocale && siteConfig.locales.includes(maybeSavedLocale)
+		? maybeSavedLocale
+		: siteConfig.defaultLocale;
+}
+
+export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
+	const locale = useSyncExternalStore(subscribeToStoredLocale, getStoredLocale, () => siteConfig.defaultLocale);
 
 	const setLocale = (nextLocale: string) => {
 		if (!siteConfig.locales.includes(nextLocale)) {
 			return;
 		}
-		setLocaleState(nextLocale);
-		localStorage.setItem("locale", nextLocale);
+
+		localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+		window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
 	};
 
 	const t = (key: string, params?: Record<string, string>): string => {

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { siDiscord } from "simple-icons";
 import BentoGrid from "@/components/BentoGrid";
@@ -9,13 +9,14 @@ import EventCountdown from "@/components/EventCountdown";
 import LanguageToggle from "@/components/LanguageToggle";
 import { headerPhotos } from "@/content/header-photos";
 import { siteConfig } from "@/content/site.config";
-import { useI18n } from "@/lib/i18n";
-import { useNextEventCountdown, formatCountdownValue } from "@/lib/useNextEventCountdown";
+import { useNextEventCountdown, formatCountdownValue } from "@/lib/nextEventCountdown";
 
 const CompactCountdown: React.FC = () => {
-	const { countdownValues } = useNextEventCountdown();
+	const { maybeCountdownValues: countdownValues } = useNextEventCountdown();
 
-	if (!countdownValues) return null;
+	if (!countdownValues) {
+		return null;
+	}
 
 	const segments = [
 		{ value: countdownValues.days, label: "d" },
@@ -50,12 +51,17 @@ const DiscordIcon: React.FC = () => {
 	);
 };
 
+const subscribeToNothing = () => () => {};
+
 export const HeroHeader: React.FC = () => {
-	const { t } = useI18n();
-	const { nextEvent } = useNextEventCountdown();
+	const { maybeNextEvent } = useNextEventCountdown();
 	const countdownRef = useRef<HTMLDivElement>(null);
 	const [heroCountdownVisible, setHeroCountdownVisible] = useState(true);
-	const [isClientRendered, setIsClientRendered] = useState(false);
+	const isClientRendered = useSyncExternalStore(
+		subscribeToNothing,
+		() => true,
+		() => false,
+	);
 
 	const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
 		const entry = entries.at(0);
@@ -63,10 +69,6 @@ export const HeroHeader: React.FC = () => {
 		if (entry) {
 			setHeroCountdownVisible(entry.isIntersecting);
 		}
-	}, []);
-
-	useEffect(() => {
-		setIsClientRendered(true);
 	}, []);
 
 	useEffect(() => {
@@ -84,7 +86,7 @@ export const HeroHeader: React.FC = () => {
 		};
 	}, [handleIntersection]);
 
-	const showCompactCountdown = isClientRendered && !!nextEvent && !heroCountdownVisible;
+	const showCompactCountdown = isClientRendered && !!maybeNextEvent && !heroCountdownVisible;
 
 	return (
 		<>

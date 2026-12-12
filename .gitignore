@@ -30,3 +30,6 @@ next-env.d.ts
 # cursor/ide local
 .cursor/
 .claude/
+
+# local source images for scripts/optimize-images.ts
+/image-originals/

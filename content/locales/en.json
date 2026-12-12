@@ -5,8 +5,7 @@
 		"register": "Register",
 		"pastEvents": "Past Events",
 		"attendees": "{count} attendees",
-		"hostedBy": "Hosted by",
-		"viewRecap": "View recap"
+		"hostedBy": "Hosted by"
 	},
 	"countdown": {
 		"days": "Days",

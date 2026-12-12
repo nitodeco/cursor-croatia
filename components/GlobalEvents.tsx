@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import WorldEventsCarousel from "@/components/WorldEventsCarousel";
 import { useI18n } from "@/lib/i18n";
 

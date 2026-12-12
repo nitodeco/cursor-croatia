@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Camera } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
